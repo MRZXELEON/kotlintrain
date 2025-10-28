@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Тренажер по Kotlin if-else</title>
+<link rel="icon" href="https://avatars.mds.yandex.net/i?id=286d90af4ee8fdd2ca3ced8a9bbe69353b6b5324-5652925-images-thumbs&n=13" type="image/png" />
+<style>
+  body { font-family: Arial, sans-serif; max-width: 700px; margin: 20px; }
+  .question { font-weight: bold; font-size: 1.2em; margin-bottom: 10px; }
+  input[type="text"] { width: 100%; padding: 8px; font-size: 1em; margin-bottom: 10px; }
+  button { padding: 10px 20px; font-size: 1em; margin-right: 10px; }
+  #result { margin-top: 10px; font-size: 1.1em; }
+  #coins { font-weight: bold; }
+  #attempts { font-weight: bold; }
+  #answersTable { width: 100%; border-collapse: collapse; margin-top: 20px; }
+  #answersTable th, #answersTable td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+</style>
+</head>
+<body>
+
+<h2>Тренажер по условным конструкциям if-else (Kotlin)</h2>
+<div>
+  <p>Монеты: <span id="coins">0</span></p>
+  <p>Попытки: <span id="attempts">3</span></p>
+  <p>Правильных ответов за текущий раунд: <span id="correctAnswersCount">0</span></p>
+</div>
+<div class="question" id="questionText"></div>
+<input type="text" id="userAnswer" placeholder="Введите ваш ответ" />
+<h2>Внимание писать цифру которая выводится в консоль!!!</h2>
+<div>
+  <button onclick="submitAnswer()">Ответить</button>
+  <button onclick="buyAttempt()">Купить попытку (10 монет)</button>
+</div>
+<div id="result"></div>
+
+<h3>История ответов</h3>
+<table id="answersTable">
+  <thead>
+    <tr>
+      <th>Ваш ответ</th>
+      <th>Правильный ответ</th>
+      <th>Результат</th>
+    </tr>
+  </thead>
+  <tbody id="answersBody"></tbody>
+</table>
+
+<!-- Магазин -->
+<div style="margin-top:20px; padding:10px; border: 1px solid #ccc; border-radius:8px; max-width:300px;">
+    <h3>Магазин</h3>
+    <button id="buyAttemptBtn">Купить попытку за 10 монет</button>
+    <p>Ваши монеты: <span id="coinsCount"></span></p>
+</div>
+
+<script>
+  // Инициализация переменных из localStorage или дефолтных значений
+  let totalCoins = parseInt(localStorage.getItem('coins')) || 0;
+  let attemptsLeft = parseInt(localStorage.getItem('attempts')) || 3;
+  let answersHistory = JSON.parse(localStorage.getItem('answers')) || [];
+  let correctAnswersCount = parseInt(localStorage.getItem('correctCount')) || 0;
+  let currentQuestion = {};
+
+  const coinPerCorrect = 1;
+  const attemptCost = 10;
+
+  // Функции сохранения
+  function saveState() {
+    localStorage.setItem('coins', totalCoins);
+    localStorage.setItem('attempts', attemptsLeft);
+    localStorage.setItem('answers', JSON.stringify(answersHistory));
+    localStorage.setItem('correctCount', correctAnswersCount);
+  }
+
+  // Обновление отображения
+  function updateCoinsDisplay() {
+    document.getElementById('coins').textContent = totalCoins;
+    document.getElementById('coinsCount').textContent = totalCoins;
+  }
+
+  function updateAttemptsDisplay() {
+    document.getElementById('attempts').textContent = attemptsLeft;
+  }
+
+  function updateCorrectAnswersCount() {
+    document.getElementById('correctAnswersCount').textContent = correctAnswersCount;
+  }
+
+  // Восстановление истории
+  function loadAnswers() {
+    const tbody = document.getElementById('answersBody');
+    tbody.innerHTML = '';
+    answersHistory.forEach(ans => {
+      let row = document.createElement('tr');
+      row.innerHTML = `
+        <td style="${ans.correct ? 'color:green;' : 'color:red;'}">${ans.userAnswer}</td>
+        <td>${ans.correctAnswer}</td>
+        <td style="${ans.correct ? 'color:green;' : 'color:red;'}">${ans.correct ? '✔️ Правильно' : '❌ Неправильно'}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  }
+
+  // Генерация вопроса
+  function generateQuestion() {
+    const a = Math.floor(Math.random() * 100);
+    const b = Math.floor(Math.random() * 100);
+    // Правильный ответ основан на сравнении
+    const trueAnswer = a > b ? "14" : "12";
+
+    currentQuestion = {
+      a: a,
+      b: b,
+      trueAnswer: trueAnswer,
+      text: `Если ${a} больше ${b}, то вывести 14, иначе вывести 12`
+    };
+
+    document.getElementById('questionText').textContent = currentQuestion.text;
+    document.getElementById('userAnswer').value = '';
+    document.getElementById('result').innerHTML = '';
+  }
+
+  // Проверка русских букв
+  function hasRussianLetters(text) {
+    return /[А-Яа-яЁё]/.test(text);
+  }
+
+  // Обработка ответа
+  function submitAnswer() {
+    const answerInput = document.getElementById('userAnswer');
+    const answer = answerInput.value.trim();
+
+    if (hasRussianLetters(answer)) {
+      document.getElementById('result').innerHTML = '<span style="color:red;">Ошибка: в ответе не должны быть русские буквы.</span>';
+      return;
+    }
+
+    if (attemptsLeft <= 0) {
+      document.getElementById('result').innerHTML = 'Попытки исчерпаны. Нажмите "Купить попытку".';
+      return;
+    }
+
+    if (answer === currentQuestion.trueAnswer) {
+      totalCoins += coinPerCorrect;
+      answersHistory.push({
+        userAnswer: answer,
+        correctAnswer: currentQuestion.trueAnswer,
+        correct: true
+      });
+      correctAnswersCount++;
+      saveState();
+      loadAnswers();
+      updateCoinsDisplay();
+      updateCorrectAnswersCount();
+
+      // Восстановление попыток
+      attemptsLeft = 3;
+      saveState();
+      updateAttemptsDisplay();
+
+      document.getElementById('result').innerHTML = '<span style="color:green;">Правильно! +1 монета.</span>';
+
+      generateQuestion();
+    } else {
+      attemptsLeft--;
+      saveState();
+      updateAttemptsDisplay();
+
+      answersHistory.push({
+        userAnswer: answer,
+        correctAnswer: currentQuestion.trueAnswer,
+        correct: false
+      });
+      loadAnswers();
+
+      if (attemptsLeft === 0) {
+        // Обнуляем счетчик правильных ответов при исчерпании всех попыток
+        correctAnswersCount = 0;
+        saveState();
+        updateCorrectAnswersCount();
+
+        document.getElementById('result').innerHTML = `<span style="color:red;">Попытки исчерпаны. Правильный ответ: ${currentQuestion.trueAnswer}.</span>`;
+      } else {
+        document.getElementById('result').innerHTML = 'Неверно. Попробуйте снова.';
+      }
+    }
+  }
+
+  // Купить попытку
+  function buyAttempt() {
+    if (totalCoins >= attemptCost) {
+      totalCoins -= attemptCost;
+      saveState();
+      updateCoinsDisplay();
+      attemptsLeft = 3;
+      saveState();
+      updateAttemptsDisplay();
+      document.getElementById('result').innerHTML = 'Попытки восстановлены за 10 монет.';
+    } else {
+      document.getElementById('result').innerHTML = '<span style="color:red;">Недостаточно монет для покупки попытки.</span>';
+    }
+  }
+
+  // Обработчик кнопки покупки
+  document.getElementById('buyAttemptBtn').addEventListener('click', buyAttempt);
+
+  // Инициализация страницы
+  window.onload = () => {
+    loadAnswers();
+    updateCoinsDisplay();
+    updateAttemptsDisplay();
+    updateCorrectAnswersCount();
+    generateQuestion();
+  };
+</script>
+
+</body>
+</html>

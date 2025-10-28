@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Учебник по языку Kotlin</title>
+<link rel="icon" href="https://avatars.mds.yandex.net/i?id=286d90af4ee8fdd2ca3ced8a9bbe69353b6b5324-5652925-images-thumbs&n=13" type="image/png" />
+    <style>
+        /* Общие стили */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #fff;
+        }
+
+        /* Шапка сайта */
+        header {
+            padding: 30px 20px;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        /* Навигационное меню */
+        nav {
+            margin-top: 20px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            font-size: 1.2em;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        /* Основной контент */
+        main {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        section {
+            margin-bottom: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+        }
+
+        section h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ffd700;
+            padding-bottom: 10px;
+        }
+
+        /* Стили для уроков с раскрывающимся содержимым */
+        details {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        details:hover {
+            background: rgba(0,0,0,0.3);
+            transform: translateY(-2px);
+        }
+
+        summary {
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.2em;
+        }
+
+        /* Подвал сайта */
+        footer {
+            padding: 20px;
+            text-align: center;
+            background-color: rgba(0,0,0,0.3);
+            margin-top: 50px;
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Учебник по языку Kotlin</h1>
+        <nav>
+            <a href="#intro">Введение</a>
+            <a href="#basics">Основы</a>
+            <a href="#advanced">Продвинутый уровень</a>
+            <a href="#resources">Ресурсы</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="intro">
+            <h2>Добро пожаловать!</h2>
+            <p>Этот учебник поможет вам освоить язык программирования Kotlin — современный и мощный язык для разработки на платформе Android, JVM и других средах. Начинаем с азов и продвигаемся к продвинутым концепциям!</p>
+        </section>
+
+        <section id="basics">
+            <h2>Основы Kotlin</h2>
+            <!-- Урок 1 -->
+            <details>
+                <summary>Урок 1: Переменные и типы данных</summary>
+                <p>Изучите, как объявлять переменные и работать с типами данных в Kotlin. Например:</p>
+                <pre><code>var name: String = "Иван"
+val age: Int = 25</code></pre>
+            </details>
+            <!-- Урок 2 -->
+            <details>
+                <summary>Урок 2: Условия и циклы</summary>
+                <p>Разберитесь с условными операторами и циклами для управления потоком программы.</p>
+                <pre><code>if (age > 18) {
+    println("Взрослый")
+} else {
+    println("Несовершеннолетний")
+}</code></pre>
+            </details>
+            <!-- Урок 3 -->
+            <details>
+                <summary>Урок 3: Функции</summary>
+                <p>Создавайте собственные функции и используйте их для повышения повторяемости кода.</p>
+                <pre><code>fun add(a: Int, b: Int): Int {
+    return a + b
+}</code></pre>
+            </details>
+        </section>
+
+        <section id="advanced">
+            <h2>Продвинутый уровень</h2>
+            <!-- Урок 4 -->
+            <details>
+                <summary>Объектно-ориентированное программирование</summary>
+                <p>Изучите классы, наследование и интерфейсы:</p>
+                <pre><code>class Person(val name: String) {
+    fun greet() = println("Привет, $name!")
+}</code></pre>
+            </details>
+            <!-- Урок 5 -->
+            <details>
+                <summary>Коррутины и асинхронность</summary>
+                <p>Работайте с асинхронными операциями и коррутинами для эффективной обработки задач.</p>
+                <pre><code>import kotlinx.coroutines.*
+
+fun main() = runBlocking {
+    launch {
+        delay(1000L)
+        println("Асинхронная задача")
+    }
+    println("Запущена коррутина")
+}</code></pre>
+            </details>
+        </section>
+<section id="additional" style="margin-top:50px;">
+    <h2>Дополнительные материалы и проекты</h2>
+    <!-- Урок 6 -->
+    <details>
+        <summary>Урок 6: Работа с коллекциями</summary>
+        <p>Изучите списки, множества и карты в Kotlin.</p>
+        <pre><code>val fruits = listOf("яблоко", "банан", "апельсин")
+for (fruit in fruits) {
+    println(fruit)
+}</code></pre>
+        <img src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce" alt="Коллекции" style="width:100%; max-width:600px; border-radius:10px; margin-top:10px;">
+    </details>
+
+    <!-- Урок 7 -->
+    <details>
+        <summary>Урок 7: Обработка ошибок</summary>
+        <p>Узнайте, как правильно обрабатывать исключения в Kotlin.</p>
+        <pre><code>try {
+    val number = "abc".toInt()
+} catch (e: NumberFormatException) {
+    println("Ошибка преобразования!")
+}</code></pre>
+    </details>
+
+    <!-- Проект -->
+    <details>
+        <summary>Проект: Создание простого чат-бота на Kotlin</summary>
+        <p>Общий пример кода для чат-бота, отвечающего на приветствия и вопросы.</p>
+        <pre><code>fun main() {
+    println("Привет! Как я могу помочь?")
+    val input = readLine()
+    when(input?.toLowerCase()) {
+        "привет" -> println("Здравствуйте!")
+        "как дела?" -> println("Отлично, спасибо! А у вас?")
+        else -> println("Пока!")
+    }
+}</code></pre>
+    </details>
+
+    <!-- Графика или изображение проекта -->
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Код и проект" style="width:100%; max-width:600px; border-radius:10px; margin-top:10px;">
+</section>
+
+        <section id="resources">
+            <h2>Ресурсы</h2>
+            <ul>
+                <li><a href="https://kotlinlang.org/" target="_blank" style="color:#ffd700;">Официальный сайт Kotlin</a></li>
+                <li><a href="https://developer.android.com/kotlin" target="_blank" style="color:#ffd700;">Kotlin для Android</a></li>
+                <li><a href="https://kotlin.ru/" target="_blank" style="color:#ffd700;">Курсы и статьи на русском</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Учебник по Kotlin. Все права защищены.</p>
+    </footer>
+</body>
+</html>
